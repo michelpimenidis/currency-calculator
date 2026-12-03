@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Moedas</title>
+    <link rel="icon" href="./assets/currency.gif" type="image/x-icon">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:wght@400;500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <main>
+        <div>
+            <img src="./assets/currency.gif" class="animated-logo" alt="Currency Exchange animated icon">
+        </div>
+        <h1>Conversor de Moedas</h1>
+        <form>
+
+            <input id="value-input" type="number" placeholder="$ 0,00" inputmode="decimal" autocomplete="off"
+                step="0.01">
+            <br><br>
+            <select id="currency-from">
+                <option value="BRL">Real Brasileiro (BRL)</option>
+                <option value="USD">Dólar Americano (USD)</option>
+                <option value="EUR">Euro (EUR)</option>
+                <option value="CAD">Dólar Canadense (CAD)</option>
+                <option value="GBP">Libra Esterlina (GBP)</option>
+                <!-- Adicione mais moedas conforme necessário -->
+            </select>
+            <br><br>
+            <select id="currency-to">
+                <option value="CAD">Dólar Canadense (CAD)</option>
+                <option value="USD">Dólar Americano (USD)</option>
+                <option value="EUR">Euro (EUR)</option>
+                <option value="BRL">Real Brasileiro (BRL)</option>
+                <option value="GBP">Libra Esterlina (GBP)</option>
+                <!-- Adicione mais moedas conforme necessário -->
+            </select>
+            <br><br>
+            <button type="submit">Converter</button>
+        </form>
+
+        <section>
+            <div>
+                <img id="currency-icon-from" class="currency-icon" src="./assets/BRL.webp" alt="Real Brasileiro icon">
+                <br>
+                <p id="currency-name-from">Real Brasileiro (BRL)</p>
+            </div>
+            <img class="equals-icon" src="./assets/Equals.webp" alt="Equals to icon">
+            <div>
+                <img id="currency-icon-to" class="currency-icon" src="./assets/CAD.webp" alt="Dólar Canadense icon">
+                <br>
+                <p id="currency-name-to">Dólar Canadense (CAD)</p>
+            </div>
+            <p id="conversion-result"></p>
+        </section>
+    </main>
+    <footer>
+        <a href="https://www.flaticon.com/free-animated-icons/economics" title="economics animated icons">Economics
+            animated icons created by Magnific - Flaticon</a>
+        <br>
+        <a href="https://iconscout.com/icon-pack/currency-icon-pack_80182" class="text-underline font-size-sm"
+            target="_blank">Currencies Icons</a> by <a href="https://iconscout.com/contributors/adambaihaqi"
+            class="text-underline font-size-sm" target="_blank">keepicon</a>
+    </footer>
+</body>
+
+</html>
