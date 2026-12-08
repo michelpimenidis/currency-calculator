@@ -92,6 +92,12 @@ p {
     color: #333;
 }
 
+.error-message {
+    color: #d93025;
+    font-size: 14px;
+    font-weight: 600;
+}
+
 footer {
 
     text-align: center;

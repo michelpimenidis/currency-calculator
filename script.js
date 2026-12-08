@@ -1,6 +1,9 @@
 const form = document.querySelector("form");
 const currencyFrom = document.getElementById("currency-from");
 const currencyTo = document.getElementById("currency-to");
+const conversionResult = document.getElementById("conversion-result");
+const entrada = document.getElementById("value-input");
+const errorMessage = document.getElementById("error-message");
 
 const taxas = {
     BRL: 1,
@@ -25,62 +28,80 @@ function formatarValor(valorConvertido, moedaPara) {
     }).format(valorConvertido);
 }
 
+function limparResultado() {
+    conversionResult.innerHTML = "";
+    errorMessage.textContent = "";
+}
 
-form.addEventListener("submit", converter);
+form.addEventListener("submit", processarConversao);
 
-function converter(event) {
+function processarConversao(event) {
     event.preventDefault();
 
-    let entrada = document.getElementById("value-input").value.trim();
+    conversionResult.innerHTML = "";
 
-    if (entrada === "") {
-        alert("Digite um valor para converter!");
+    const valorDigitado = entrada.value.trim();
+    const erro = validarEntrada(valorDigitado);
+
+    if (erro !== null) {
+        errorMessage.textContent = erro;
         return;
     }
 
-    let valor = Number(entrada);
+    errorMessage.textContent = "";
+    converter(Number(valorDigitado));
+}
+
+function validarEntrada(valorDigitado) {
+    if (valorDigitado === "") {
+        return "Por favor, insira um valor.";
+    }
+
+    const valor = Number(valorDigitado);
 
     if (Number.isNaN(valor)) {
-        alert("Somente números são permitidos!");
-        return;
+        return "Valor inválido!";
+    }
+
+    if (!Number.isFinite(valor)) {
+        return "O valor informado é muito grande.";
     }
 
     if (valor <= 0) {
-        alert("Somente números acima de zero são permitidos!");
-        return;
+        return "O valor deve ser maior que zero.";
     }
 
-    let moedaDe = currencyFrom.value;
+    return null;
+}
 
-    let moedaPara = currencyTo.value;
+function converter(valor) {
 
-    let valorConvertido = (valor * taxas[moedaDe]) / taxas[moedaPara];
+    const moedaDe = currencyFrom.value;
 
-    const conversionResult = document.getElementById("conversion-result");
+    const moedaPara = currencyTo.value;
 
-    let valorFormatado = formatarValor(valor, moedaDe);
-    let resultadoFormatado = formatarValor(valorConvertido, moedaPara);
+    const valorConvertido = (valor * taxas[moedaDe]) / taxas[moedaPara];
+
+    const valorFormatado = formatarValor(valor, moedaDe);
+    const resultadoFormatado = formatarValor(valorConvertido, moedaPara);
 
     conversionResult.innerHTML = `<p class = "result-title">RESULTADO DA CONVERSÃO </p>
         <p class="result-value">${resultadoFormatado}</p>
         <p class="result-description">${valorFormatado} (${moedaDe}) equivale a ${resultadoFormatado} (${moedaPara}).</p>`;
 
-    console.log(formatarValor(valorConvertido, moedaPara));
-    console.log(formatarValor(valor, moedaDe));
-    console.log(moedaDe);
-    console.log(moedaPara);
 }
 
-
+entrada.addEventListener("input", limparResultado);
 
 currencyFrom.addEventListener("change", () => atualizarIcone(currencyFrom.value, "currency-icon-from", "currency-name-from"));
 currencyTo.addEventListener("change", () => atualizarIcone(currencyTo.value, "currency-icon-to", "currency-name-to"));
 
 function atualizarIcone(moeda, iconId, currencyNameId) {
-    let icon = document.getElementById(iconId);
+    limparResultado();
+    const icon = document.getElementById(iconId);
     icon.src = `./assets/${moeda}.webp`;
     icon.alt = `${moeda} icon`;
-    let currencyName = document.getElementById(currencyNameId);
+    const currencyName = document.getElementById(currencyNameId);
     currencyName.textContent = `${nomesMoedas[moeda]} (${moeda})`;
 }
 
