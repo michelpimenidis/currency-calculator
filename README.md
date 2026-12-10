@@ -13,3 +13,8 @@ Boas práticas de clean code e programação, separando tarefas específicas em 
 Utilização de literal templates para evitar código repetido.
 
 Muita ajuda do ChatGPT, mas não foi codado pela IA.
+
+
+Atualização:
+
+Agora as cotações são carregadas de servidores atualizados periodicamente, juntando informações de bancos e agêcias financeiras ao redor do mundo, agradecimentos a https://frankfurter.dev/pt/.
